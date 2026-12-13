@@ -1,0 +1,44 @@
+@model IEnumerable<WebApplication1.Models.Department>
+
+@{
+    ViewData["Title"] = "Departments";
+}
+
+<h1>Departments</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+    <a asp-controller="Employee" asp-action="Index" class="btn btn-secondary">View Employees</a>
+    <a asp-controller="Employee" asp-action="Create" class="btn btn-success">Create Employee</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var department in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => department.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => department.Name)
+            </td>
+            <td>
+                <a asp-action="Details" asp-route-id="@department.Id">Details</a> |
+                <a asp-action="Edit" asp-route-id="@department.Id">Edit</a> |
+                <a asp-action="Delete" asp-route-id="@department.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
